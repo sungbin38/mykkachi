@@ -140,8 +140,8 @@ export function BookingPage({ initialProduct = "report", locale = "ko" }: { init
     <header className="booking-heading">
       <p className="tiny-label muted">{reportOnly ? "PERSONAL SAJU REPORT" : "BOOK A CONVERSATION"}</p>
       {reportOnly ? <>
-        <h1>{zh ? "問的事，都在一份報告裡回答。" : "궁금한 것마다, 리포트 한 권으로 답해요."}</h1>
-        <p>{zh ? "結婚時機、適合的人、工作與財運、明年每月流向。寫下你的問題，約一天後收到約 20 頁的 PDF。" : "결혼 시기, 잘 맞는 사람, 일과 돈, 내년 달별 흐름까지. 궁금한 것을 적으면 약 하루 뒤 20쪽 안팎의 PDF로 받아요."}</p>
+        <h1>{zh ? "只要知道現在的煩惱何時結束，就撐得下去。" : "지금 겪고 있는 고민, 언제 끝날지만 알아도 버틸 수 있어요."}</h1>
+        <p>{zh ? "結婚時機、適合的人、工作與財運、明年每月流向。寫下你的問題，約一天後收到約 20 頁的 PDF。" : "결혼은 언제 할지, 일과 돈은 언제 풀릴지 궁금한 걸 적어 주세요. 약 하루 뒤 20쪽 안팎의 PDF로 답해 드려요."}</p>
       </> : <>
         <h1>{t("대만·한국 사주 상담 9년차, 돈쌤이 직접 자세히 봐드립니다.")}</h1>
         <p>{t("질문마다 답하는 사주 리포트, 또는 카카오톡 채팅으로 나누는 1:1 상담.")}<br />{t("당신에게 편한 방식을 고르고, 궁금한 이야기를 남겨주세요.")}</p>
@@ -150,7 +150,7 @@ export function BookingPage({ initialProduct = "report", locale = "ko" }: { init
     <div className="booking-products" role="group" aria-label={t("상품 선택")}>
       {(Object.keys(BOOKING_PRODUCTS) as BookingProduct[]).map(key => <button key={key} type="button" aria-pressed={product === key} onClick={() => { setProduct(key); setError(""); }}>
         <strong>{zh ? (key === "report" ? "八字報告" : "一對一八字諮詢") : BOOKING_PRODUCTS[key].name}</strong>
-        <span>{key === "report" ? t("상담 없이 글로 · 20쪽 안팎 PDF, 약 하루 뒤 이메일 수령") : t("최대 1시간 카카오톡 1:1 채팅 · 약 10페이지 PDF, 상담 후 약 하루 뒤 발송")}</span>
+        <span>{key === "report" ? t("상담 없이 글로 받아요. 20쪽 안팎 PDF가 약 하루 뒤 이메일로 와요.") : t("최대 1시간 카카오톡 1:1 채팅 · 약 10페이지 PDF, 상담 후 약 하루 뒤 발송")}</span>
         <span className="booking-product-condition">{offerFor(key).promo && <span className="promo-badge">{zh ? "今日半價" : "오늘만 반값"}</span>}{t("마케팅 활용 동의 시")}</span>
         <span className="booking-product-price">{offerFor(key).promo && <s className="service-regular-price">{formatWon(offerFor(key).was)}</s>}<b>{formatWon(offerFor(key).marketing)}</b><span className="service-saving">{offerFor(key).promo ? `${Math.round((1 - offerFor(key).marketing / offerFor(key).was) * 100)}% ` : formatWon(offerFor(key).base - offerFor(key).marketing)}{t("할인")}</span></span>
         <small>{offerFor(key).promo ? t("미동의 시") : t("미동의 시 기본가")}{" "}{formatWon(offerFor(key).base)}{offerFor(key).promo ? (zh ? `・原價 ${formatWon(offerFor(key).regular)}` : ` · 정가 ${formatWon(offerFor(key).regular)}`) : ""}</small>
@@ -166,8 +166,8 @@ export function BookingPage({ initialProduct = "report", locale = "ko" }: { init
       <ul className="booking-pitch-points">
         <li><MessageCircleQuestion size={22} aria-hidden="true" /><strong>{zh ? "逐題先給結論" : "질문마다 결론부터"}</strong><span>{zh ? "故事裡寫的問題，第一頁就回答。" : "사연에 적은 질문에 첫 장에서 바로 답해요."}</span></li>
         <li><CalendarCheck size={22} aria-hidden="true" /><strong>{zh ? "時期寫成日期" : "시기는 날짜로"}</strong><span>{zh ? "不是「總有一天」，而是哪一年、哪個月。" : "'언젠가'가 아니라 몇 년 몇 월인지 적어요."}</span></li>
-        <li><FileText size={22} aria-hidden="true" /><strong>{zh ? "約 20 頁・九個主題" : "20쪽 안팎 · 아홉 가지 주제"}</strong><span>{zh ? "性格、工作、財運、感情、大運、明年、健康、開運法。" : "성향, 일, 돈, 연애, 대운, 내년, 건강, 개운법까지."}</span></li>
-        <li><Mail size={22} aria-hidden="true" /><strong>{zh ? "隨時再讀的 PDF" : "두고두고 꺼내 읽는 PDF"}</strong><span>{zh ? "約一天後寄到信箱，重要的時刻再打開。" : "약 하루 뒤 이메일로 받고, 중요한 때마다 다시 열어봐요."}</span></li>
+        <li><FileText size={22} aria-hidden="true" /><strong>{zh ? "約 20 頁・九個主題" : "20쪽 안팎 · 아홉 가지 주제"}</strong><span>{zh ? "性格、工作、財運、感情、大運、明年、健康、開運法。" : "성향부터 일, 돈, 연애, 대운, 내년, 건강, 개운법까지 담았어요."}</span></li>
+        <li><Mail size={22} aria-hidden="true" /><strong>{zh ? "隨時再讀的 PDF" : "두고두고 꺼내 읽는 PDF"}</strong><span>{zh ? "約一天後寄到信箱，重要的時刻再打開。" : "약 하루 뒤 이메일로 받아 두고 중요한 때마다 다시 열어 보세요."}</span></li>
       </ul>
       <details className="booking-pitch-contents"><summary>{zh ? "查看報告目錄" : "리포트 목차 보기"}<ChevronRight size={16} aria-hidden="true" /></summary><ReportContents locale={locale} /></details>
       <div className="booking-pitch-cta">
@@ -211,16 +211,16 @@ export function BookingPage({ initialProduct = "report", locale = "ko" }: { init
         <h2><span className="step-number">{reportOnly ? "STEP 02" : "STEP 03"}</span>{reportOnly ? t("리포트에서 무엇을 알고 싶나요?") : t("어떤 이야기를 나누고 싶나요?")}</h2>
         <div className="story-help"><button type="button" className="story-example-toggle" aria-expanded={showExamples} onClick={() => setShowExamples((v) => !v)}><Lightbulb size={14} />{t("어떻게 적어야 할지 모르겠다면, 예시 보기")}</button>
           {showExamples && <ul className="story-examples">{(zh ? [{ title: "工作與轉職", text: "我在目前的公司工作了五年，最近收到新公司的邀請。想了解現在是否適合轉職，以及未來一年的工作方向。" }, { title: "感情與關係", text: "我和交往兩年的伴侶正在討論結婚，但最近在金錢與家庭問題上經常有不同想法。希望了解彼此的相處方式及適合的時機。" }] : STORY_EXAMPLES).map((ex) => <li key={ex.title}><span className="pill">{ex.title}</span><p>{ex.text}</p><button type="button" className="text-link" onClick={() => { set("story", ex.text); setShowExamples(false); }}>{t("이 예시로 시작하기")}<ArrowRight size={13} /></button></li>)}</ul>}</div>
-        <label className="field"><span className="field-label">{t("사연 *")}{" "}<small>{form.story.length}/2000</small></span><textarea className="input-control booking-story" rows={6} required maxLength={2000} value={form.story} onChange={(e) => set("story", e.target.value)} placeholder={t("지금 가장 마음에 걸리는 일, 풀이에서 꼭 알고 싶은 것을 구체적으로 적어주세요. 상황, 고민이 시작된 시기, 듣고 싶은 답을 함께 적으면 더 깊이 볼 수 있어요.")} /></label>
-        <p className="story-note"><UserRound size={14} />{t("연인, 배우자, 자녀처럼 다른 사람의 사주도 함께 봐야 한다면 그분의 생년월일, 태어난 시간, 성별을 사연에 같이 적어주세요. 이 정보가 없으면 상대방 풀이는 어려워요.")}</p>
+        <label className="field"><span className="field-label">{t("사연 *")}{" "}<small>{form.story.length}/2000</small></span><textarea className="input-control booking-story" rows={6} required maxLength={2000} value={form.story} onChange={(e) => set("story", e.target.value)} placeholder={t("지금 가장 마음에 걸리는 일과 풀이에서 꼭 알고 싶은 걸 적어 주세요. 어떤 상황인지, 고민이 언제 시작됐는지, 어떤 답을 듣고 싶은지까지 써 주시면 더 깊이 볼 수 있어요.")} /></label>
+        <p className="story-note"><UserRound size={14} />{t("연인이나 배우자, 자녀처럼 다른 사람의 사주도 함께 봐야 한다면 그분의 생년월일과 태어난 시간, 성별을 사연에 같이 적어 주세요. 이 정보가 없으면 상대방 풀이는 어려워요.")}</p>
       </section>
       <section className="booking-step">
         <h2><span className="step-number">{reportOnly ? "STEP 03" : "STEP 04"}</span>{t("입금 안내")}</h2>
-        <p className="booking-price"><strong>{formatWon(priceFor(form.marketingConsent, product))}</strong><span>{reportOnly ? t("사람이 직접 분석·작성한 20쪽 안팎의 PDF를 이메일로 받아요. 제작에는 약 하루가 걸립니다.") : (zh ? "最長一小時的 KakaoTalk 一對一文字諮詢＋諮詢後的八字報告" : `${DURATION_TEXT} 카카오톡 1:1 채팅 상담 + 상담 후 사주 리포트`)}</span></p>
+        <p className="booking-price"><strong>{formatWon(priceFor(form.marketingConsent, product))}</strong><span>{reportOnly ? t("사람이 직접 분석·작성한 20쪽 안팎의 PDF를 이메일로 받아요. 만드는 데 약 하루 걸려요.") : (zh ? "最長一小時的 KakaoTalk 一對一文字諮詢＋諮詢後的八字報告" : `${DURATION_TEXT} 카카오톡 1:1 채팅 상담 + 상담 후 사주 리포트`)}</span></p>
         <label className={`consent-card${form.marketingConsent ? " on" : ""}`}><input type="checkbox" checked={form.marketingConsent} onChange={(e) => set("marketingConsent", e.target.checked)} /><span><strong>{zh ? "同意匿名行銷使用，以 " : "마케팅 활용에 동의하고 "}{formatWon(offer.marketing)}{zh ? " " : "에 "}{reportOnly ? t("리포트 받기") : t("상담하기")}</strong><small>{zh ? "同意將諮詢或報告中的故事與解讀，隱去姓名及個資後用於行銷心得與內容。未同意也可申請，原價 " : `${MARKETING_CONSENT_TEXT} 동의하지 않아도 `}{formatWon(offer.base)}{zh ? "。" : "에 신청할 수 있어요."}</small></span></label>
         <BankBox product={product} locale={locale} amount={priceFor(form.marketingConsent, product)} />
         <label className="field"><span className="field-label">{t("입금자명")}{" "}<small>{t("이름과 다르면 적어주세요")}</small></span><input className="input-control" maxLength={40} value={form.depositName} onChange={(e) => set("depositName", e.target.value)} placeholder={form.name || t("입금할 때 쓰는 이름")} /></label>
-        <p className="booking-hint"><strong>{t("신청 뒤 바로 입금해 주세요.")}</strong> {reportOnly ? t("입금 확인 후 제작을 시작하며, 약 하루 뒤 리포트를 이메일로 보내드려요.") : t("입금이 확인되면 확정 메일을 보내드립니다.")}</p>
+        <p className="booking-hint"><strong>{t("신청 뒤 바로 입금해 주세요.")}</strong> {reportOnly ? t("입금이 확인되면 리포트를 만들기 시작해 약 하루 뒤 이메일로 보내드려요.") : t("입금이 확인되면 확정 메일을 보내드립니다.")}</p>
         <label className="checkbox-label booking-check"><input type="checkbox" checked={form.agree} onChange={(e) => set("agree", e.target.checked)} />{zh ? "我同意將填寫資料用於預約、報告申請、入帳確認與寄送報告，並透過電子郵件與電話接收 DON SSAEM 的消息及活動通知。可隨時回覆拒收，使用服務後也可要求刪除資料。*" : CONTACT_CONSENT_TEXT}</label>
         {error && <p className="error-message" role="alert">{error}</p>}
         <button className="primary-button booking-submit" type="submit" disabled={busy || (!reportOnly && !slot)}>{busy ? <Loader2 size={17} className="animate-spin" /> : <Mail size={17} />}{reportOnly ? t("리포트 신청하기") : slot ? t("이 시간으로 예약 요청하기") : t("시간을 먼저 골라주세요")}</button>
