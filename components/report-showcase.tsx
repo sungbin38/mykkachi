@@ -1,3 +1,7 @@
+"use client";
+import { useState } from "react";
+import { ChevronLeft, ChevronRight, ZoomIn } from "lucide-react";
+import { Dialog, DialogContent, DialogTitle, DialogDescription } from "@/components/ui/dialog";
 import Image, { type StaticImageData } from "next/image";
 import type { Locale } from "@/lib/brand";
 import cover from "@/public/report-sample/cover.webp";
@@ -34,12 +38,26 @@ export const REPORT_CONTENTS: [string, string, string, string][] = [
 export function ReportSamples({ locale = "ko", limit }: { locale?: Locale; limit?: number }) {
   const zh = locale === "zh-TW";
   const items = limit ? REPORT_SAMPLES.slice(0, limit) : REPORT_SAMPLES;
-  return <div className="report-samples">
+  const [open, setOpen] = useState<number | null>(null);
+  const cur = open === null ? null : items[open];
+  const go = (d: number) => setOpen(i => i === null ? i : (i + d + items.length) % items.length);
+  return <><div className="report-samples">
     {items.map((s, i) => <figure key={s.page} className="report-sample">
-      <div className="report-sample-frame"><Image src={s.src} alt={zh ? `八字報告範例第 ${s.page} 頁：${s.title[1]}（姓名與出生資料已遮蔽）` : `사주 리포트 예시 ${s.page}쪽: ${s.title[0]} (이름과 출생 정보는 가림)`} sizes="(max-width: 767px) 78vw, 300px" placeholder="blur" loading={i < 2 ? "eager" : "lazy"} /></div>
+      <button type="button" className="report-sample-frame" onClick={() => setOpen(i)} aria-label={zh ? `放大第 ${s.page} 頁` : `${s.page}쪽 크게 보기`}>
+        <Image src={s.src} alt={zh ? `八字報告範例第 ${s.page} 頁：${s.title[1]}（姓名與出生資料已遮蔽）` : `사주 리포트 예시 ${s.page}쪽: ${s.title[0]} (이름과 출생 정보는 가림)`} sizes="(max-width: 767px) 78vw, 300px" placeholder="blur" loading={i < 2 ? "eager" : "lazy"} />
+        <span className="report-sample-zoom" aria-hidden="true"><ZoomIn size={15} />{zh ? "放大" : "크게 보기"}</span>
+      </button>
       <figcaption><span>{s.page}{zh ? " 頁" : "쪽"}</span><strong>{zh ? s.title[1] : s.title[0]}</strong><p>{zh ? s.body[1] : s.body[0]}</p></figcaption>
     </figure>)}
-  </div>;
+  </div>
+  <Dialog open={open !== null} onOpenChange={(v) => { if (!v) setOpen(null); }}>
+    <DialogContent className="report-viewer">{cur && <>
+      <DialogTitle>{cur.page}{zh ? " 頁・" : "쪽 · "}{zh ? cur.title[1] : cur.title[0]}</DialogTitle>
+      <DialogDescription>{zh ? cur.body[1] : cur.body[0]}</DialogDescription>
+      <div className="report-viewer-page"><Image src={cur.src} alt="" sizes="(max-width: 767px) 92vw, 640px" /></div>
+      <div className="report-viewer-nav"><button type="button" onClick={() => go(-1)} aria-label={zh ? "上一頁" : "이전 쪽"}><ChevronLeft size={20} /></button><span>{(open ?? 0) + 1} / {items.length}</span><button type="button" onClick={() => go(1)} aria-label={zh ? "下一頁" : "다음 쪽"}><ChevronRight size={20} /></button></div>
+    </>}</DialogContent>
+  </Dialog></>;
 }
 
 export function ReportContents({ locale = "ko" }: { locale?: Locale }) {
@@ -47,6 +65,3 @@ export function ReportContents({ locale = "ko" }: { locale?: Locale }) {
   return <ol className="report-contents">{REPORT_CONTENTS.map(([k, kd, z, zd]) => <li key={k}><strong>{zh ? z : k}</strong><span>{zh ? zd : kd}</span></li>)}</ol>;
 }
 
-export const sampleNote = (zh: boolean) => zh
-  ? "範例取自 2026 年 12 月實際寄出、並同意匿名用於行銷的報告。姓名與出生資料已遮蔽。範例為韓文版，中文客戶會收到繁體中文報告。"
-  : "2026년 12월 실제로 보내드린 리포트 중 익명 마케팅 활용에 동의하신 분의 리포트예요. 이름과 출생 정보는 가렸어요.";

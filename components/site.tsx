@@ -13,7 +13,8 @@ import { PromoCountdown } from "./promo-countdown";
 import { reportPromoActive } from "@/lib/booking-shared";
 import { BirthFields } from "./birth-fields";
 import { JournalCard } from "./journal-card";
-import { ReportSamples, ReportContents, sampleNote } from "./report-showcase";
+import { ReportSamples, ReportContents } from "./report-showcase";
+import { sampleNote } from "@/lib/report-sample-note";
 import type { JournalCardData } from "@/lib/journal-card";
 import heroArtwork from "@/public/brand/donssaem/mascot-v1.webp";
 

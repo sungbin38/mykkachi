@@ -724,3 +724,45 @@ body .journal-cover.illustrated-cover { background: var(--soft); }
   .report-page-hero h1 { font-size: 32px; }
   .report-price-card { padding: 24px; }
 }
+
+/* Report sample viewer + booking page pitch (2026-12-05) */
+button.report-sample-frame { display: block; width: 100%; padding: 0; cursor: zoom-in; position: relative; font: inherit; color: inherit; transition: transform .15s; }
+button.report-sample-frame:hover { transform: translateY(-3px); }
+.report-sample-zoom { position: absolute; right: 8px; bottom: 8px; display: inline-flex; align-items: center; gap: 4px; padding: 4px 9px; border-radius: 20px; background: rgba(23, 15, 45, .78); color: #fff; font-size: 11.5px; font-weight: 600; }
+.report-viewer { max-width: min(680px, 94vw) !important; max-height: 94vh; overflow-y: auto; }
+.report-viewer-page img { display: block; width: 100%; height: auto; border-radius: 8px; border: 1px solid var(--border); }
+.report-viewer-nav { display: flex; justify-content: center; align-items: center; gap: 18px; font-size: 14px; }
+.report-viewer-nav button { display: inline-flex; padding: 8px; border-radius: 50%; border: 1px solid var(--border); background: transparent; color: inherit; cursor: pointer; }
+.booking-report-pitch { margin: 8px 0 40px; padding: 36px; border: 1px solid var(--border); border-radius: 22px; background: var(--card); }
+.booking-report-pitch h2 { font-family: var(--font-gowun), var(--font-noto-tc), serif; font-weight: 400; font-size: 28px; line-height: 1.4; margin: 10px 0 4px; word-break: keep-all; }
+.booking-pitch-sub { color: var(--muted-foreground); font-size: 14px; }
+.booking-report-pitch .report-samples { margin-top: 24px; }
+.booking-pitch-points { list-style: none; padding: 0; margin: 32px 0 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 22px; }
+.booking-pitch-points li { display: grid; gap: 6px; align-content: start; }
+.booking-pitch-points svg { color: var(--primary); }
+.booking-pitch-points strong { font-size: 15.5px; font-weight: 650; }
+.booking-pitch-points span { color: var(--muted-foreground); font-size: 13.5px; line-height: 1.7; word-break: keep-all; }
+.booking-pitch-contents { margin-top: 26px; border-top: 1px solid var(--border); padding-top: 16px; }
+.booking-pitch-contents summary { display: inline-flex; align-items: center; gap: 4px; cursor: pointer; font-weight: 600; font-size: 14.5px; color: var(--primary); list-style: none; }
+.booking-pitch-contents summary::-webkit-details-marker { display: none; }
+.booking-pitch-contents[open] summary svg { transform: rotate(90deg); }
+.booking-pitch-contents .report-contents { margin-top: 18px; }
+.booking-pitch-cta { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 18px; margin-top: 28px; padding: 20px 24px; border-radius: 16px; background: rgba(194, 65, 45, .12); }
+.booking-pitch-price { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+.booking-pitch-price s { color: var(--muted-foreground); font-size: 16px; }
+.booking-pitch-price strong { color: var(--primary); font-size: 34px; font-weight: 700; letter-spacing: -.04em; }
+.booking-pitch-cta small { color: var(--muted-foreground); font-size: 12.5px; }
+.booking-pitch-cta .primary-button { padding: 14px 24px; font-size: 16px; }
+.booking-sticky-cta { display: none; }
+@media (max-width: 1100px) { .booking-pitch-points { grid-template-columns: 1fr 1fr; } }
+@media (max-width: 767px) {
+  .booking-report-pitch { padding: 22px; margin-inline: -4px; }
+  .booking-report-pitch h2 { font-size: 23px; }
+  .booking-pitch-points { grid-template-columns: 1fr; gap: 16px; }
+  .booking-pitch-cta .primary-button { width: 100%; justify-content: center; }
+  .booking-page:has(.booking-sticky-cta) { padding-bottom: 110px; }
+  .booking-sticky-cta { display: flex; align-items: center; justify-content: center; gap: 10px; position: fixed; left: 12px; right: 12px; bottom: 12px; z-index: 40; padding: 13px 16px; border-radius: 14px; background: var(--primary); color: var(--primary-foreground); font-weight: 700; font-size: 15.5px; box-shadow: 0 10px 30px rgba(0,0,0,.35); }
+  .booking-sticky-cta span { display: inline-flex; align-items: baseline; gap: 6px; }
+  .booking-sticky-cta s { font-size: 12.5px; opacity: .7; font-weight: 500; }
+}
+body:has([data-slot="dialog-overlay"]) .booking-sticky-cta { display: none; }

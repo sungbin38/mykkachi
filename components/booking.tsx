@@ -1,6 +1,6 @@
 "use client";
 import { useEffect, useMemo, useState } from "react";
-import { ArrowLeft, ArrowRight, ChevronLeft, ChevronRight, Banknote, CalendarDays, Check, Clock3, Copy, Loader2, LockKeyhole, Mail, Lightbulb, UserRound } from "lucide-react";
+import { ArrowLeft, ArrowRight, ChevronLeft, ChevronRight, Banknote, CalendarDays, Check, Clock3, Copy, Loader2, LockKeyhole, Mail, Lightbulb, UserRound, ArrowDown, FileText, CalendarCheck, MessageCircleQuestion } from "lucide-react";
 import { KakaoConsultationNotice } from "./kakao-consultation-notice";
 import { SiteHeader, SiteFooter } from "@/components/site";
 import { BirthFields, BirthTimeField } from "@/components/birth-fields";
@@ -8,6 +8,8 @@ import { BANK, DURATION_TEXT, CONTACT_CONSENT_TEXT, MARKETING_CONSENT_TEXT, STOR
 import { FREE_READING_ENABLED, homePath, localPath, KAKAO_URL, type Locale } from "@/lib/brand";
 import { ids, track } from "@/lib/track-client";
 import { PromoCountdown } from "./promo-countdown";
+import { ReportSamples, ReportContents } from "./report-showcase";
+import { sampleNote } from "@/lib/report-sample-note";
 
 import { bookingText } from "@/lib/booking-copy";
 import { bookingZoneLabel, bookingSlotLocal, bookingDay, bookingSlotLabel, bookingMoney } from "@/lib/booking-locale";
@@ -136,9 +138,14 @@ export function BookingPage({ initialProduct = "report", locale = "ko" }: { init
   return <><SiteHeader locale={locale} /><main id="main-content" tabIndex={-1} className="shell booking-page">
     <a href={homePath(locale) + "#consultation"} className="booking-back"><ArrowLeft size={15} />{t("상담 안내로 돌아가기")}</a>
     <header className="booking-heading">
-      <p className="tiny-label muted">BOOK A CONVERSATION</p>
-      <h1>{t("대만·한국 사주 상담 9년차, 돈쌤이 직접 자세히 봐드립니다.")}</h1>
-      <p>{t("질문마다 답하는 사주 리포트, 또는 카카오톡 채팅으로 나누는 1:1 상담.")}<br />{t("당신에게 편한 방식을 고르고, 궁금한 이야기를 남겨주세요.")}</p>
+      <p className="tiny-label muted">{reportOnly ? "PERSONAL SAJU REPORT" : "BOOK A CONVERSATION"}</p>
+      {reportOnly ? <>
+        <h1>{zh ? "問的事，都在一份報告裡回答。" : "궁금한 것마다, 리포트 한 권으로 답해요."}</h1>
+        <p>{zh ? "結婚時機、適合的人、工作與財運、明年每月流向。寫下你的問題，約一天後收到約 20 頁的 PDF。" : "결혼 시기, 잘 맞는 사람, 일과 돈, 내년 달별 흐름까지. 궁금한 것을 적으면 약 하루 뒤 20쪽 안팎의 PDF로 받아요."}</p>
+      </> : <>
+        <h1>{t("대만·한국 사주 상담 9년차, 돈쌤이 직접 자세히 봐드립니다.")}</h1>
+        <p>{t("질문마다 답하는 사주 리포트, 또는 카카오톡 채팅으로 나누는 1:1 상담.")}<br />{t("당신에게 편한 방식을 고르고, 궁금한 이야기를 남겨주세요.")}</p>
+      </>}
     </header>
     <div className="booking-products" role="group" aria-label={t("상품 선택")}>
       {(Object.keys(BOOKING_PRODUCTS) as BookingProduct[]).map(key => <button key={key} type="button" aria-pressed={product === key} onClick={() => { setProduct(key); setError(""); }}>
@@ -150,7 +157,26 @@ export function BookingPage({ initialProduct = "report", locale = "ko" }: { init
         {offerFor(key).promo && <PromoCountdown locale={locale} />}
       </button>)}
     </div>
-    <form className={`booking-layout${reportOnly ? " booking-report-layout" : ""}`} onSubmit={submit}>
+    {reportOnly && <section className="booking-report-pitch" aria-labelledby="pitch-title">
+      <p className="section-kicker">{zh ? "實際寄出的報告" : "실제로 보내드린 리포트"}</p>
+      <h2 id="pitch-title">{zh ? "收到的報告長這樣。點一下可以放大。" : "이런 리포트가 이메일로 도착해요."}</h2>
+      {!zh && <p className="booking-pitch-sub">쪽을 누르면 크게 볼 수 있어요.</p>}
+      <ReportSamples locale={locale} />
+      <p className="report-sample-note">{sampleNote(zh)}</p>
+      <ul className="booking-pitch-points">
+        <li><MessageCircleQuestion size={22} aria-hidden="true" /><strong>{zh ? "逐題先給結論" : "질문마다 결론부터"}</strong><span>{zh ? "故事裡寫的問題，第一頁就回答。" : "사연에 적은 질문에 첫 장에서 바로 답해요."}</span></li>
+        <li><CalendarCheck size={22} aria-hidden="true" /><strong>{zh ? "時期寫成日期" : "시기는 날짜로"}</strong><span>{zh ? "不是「總有一天」，而是哪一年、哪個月。" : "'언젠가'가 아니라 몇 년 몇 월인지 적어요."}</span></li>
+        <li><FileText size={22} aria-hidden="true" /><strong>{zh ? "約 20 頁・九個主題" : "20쪽 안팎 · 아홉 가지 주제"}</strong><span>{zh ? "性格、工作、財運、感情、大運、明年、健康、開運法。" : "성향, 일, 돈, 연애, 대운, 내년, 건강, 개운법까지."}</span></li>
+        <li><Mail size={22} aria-hidden="true" /><strong>{zh ? "隨時再讀的 PDF" : "두고두고 꺼내 읽는 PDF"}</strong><span>{zh ? "約一天後寄到信箱，重要的時刻再打開。" : "약 하루 뒤 이메일로 받고, 중요한 때마다 다시 열어봐요."}</span></li>
+      </ul>
+      <details className="booking-pitch-contents"><summary>{zh ? "查看報告目錄" : "리포트 목차 보기"}<ChevronRight size={16} aria-hidden="true" /></summary><ReportContents locale={locale} /></details>
+      <div className="booking-pitch-cta">
+        <div><p className="booking-pitch-price">{offer.promo && <s>{formatWon(offer.was)}</s>}<strong>{formatWon(offer.marketing)}</strong>{offer.promo && <span className="service-saving">{zh ? "今日半價" : "오늘만 반값"}</span>}</p>
+          <small>{zh ? `同意匿名行銷使用時・原價 ${formatWon(offer.regular)}` : `마케팅 활용 동의 시 · 정가 ${formatWon(offer.regular)}`}</small></div>
+        <a className="primary-button" href="#booking-form">{zh ? "現在申請" : "지금 신청하기"}<ArrowDown size={17} /></a>
+      </div>
+    </section>}
+    <form id="booking-form" className={`booking-layout${reportOnly ? " booking-report-layout" : ""}`} onSubmit={submit}>
       {!reportOnly && <section className="booking-step">
         <h2><span className="step-number">STEP 01</span>{t("날짜와 시간")}</h2>
         <p className="booking-timezone">{bookingZoneLabel(locale)}</p>
@@ -202,5 +228,6 @@ export function BookingPage({ initialProduct = "report", locale = "ko" }: { init
         {KAKAO_URL && <p className="privacy-hint"><Mail size={13} /><span>{zh ? "預約前有疑問？" : "예약 전에 궁금한 점이 있다면 "}<a href={KAKAO_URL} target="_blank" rel="noreferrer">{zh ? "用 KakaoTalk 問我們" : "카카오톡으로 편하게 물어보세요"}</a></span></p>}
       </section>
     </form>
+    {reportOnly && <a className="booking-sticky-cta" href="#booking-form"><span>{offer.promo && <s>{formatWon(offer.was)}</s>}<strong>{formatWon(offer.marketing)}</strong></span>{zh ? "申請報告" : "리포트 신청하기"}<ArrowDown size={16} /></a>}
   </main><SiteFooter locale={locale} /></>;
 }

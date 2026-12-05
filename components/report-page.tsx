@@ -1,7 +1,8 @@
 import { ArrowUpRight, Mail, FileText, Clock3, MessageCircleQuestion } from "lucide-react";
 import { SiteHeader, SiteFooter } from "./site";
 import { PromoCountdown } from "./promo-countdown";
-import { ReportSamples, ReportContents, sampleNote } from "./report-showcase";
+import { ReportSamples, ReportContents } from "./report-showcase";
+import { sampleNote } from "@/lib/report-sample-note";
 import { offerFor } from "@/lib/booking-shared";
 import { bookingMoney } from "@/lib/booking-locale";
 import { localPath, type Locale } from "@/lib/brand";
