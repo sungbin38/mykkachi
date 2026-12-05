@@ -19,16 +19,18 @@ export const BOOKING_PRODUCTS = {
   report: { name: "사주 리포트", base: 100000, marketing: 50000 },
 } as const;
 export type BookingProduct = keyof typeof BOOKING_PRODUCTS;
-/** November special for the report-only product. Ends at midnight KST on Dec 1; regular prices return automatically after that. */
-export const REPORT_PROMO = { label: "11월 특가", endsAt: "2026-12-01T00:00:00+09:00", base: 10000, marketing: 5000 } as const;
-export const REPORT_PROMO_END = Date.parse(REPORT_PROMO.endsAt);
-export const reportPromoActive = (now = Date.now()) => now < REPORT_PROMO_END;
+/** "Today only" half-price special for the report-only product (from 2026-12-05). It renews every day: the countdown always runs to the next midnight KST. */
+export const REPORT_PROMO = { label: "오늘만 반값", startsAt: "2026-12-05T00:00:00+09:00", base: 50000, marketing: 25000 } as const;
+const KST_MS = 9 * 3600e3;
+/** Next midnight in Korea (end of "today" for the daily special). */
+export const reportPromoEnd = (now = Date.now()) => Math.floor((now + KST_MS) / 86400e3 + 1) * 86400e3 - KST_MS;
+export const reportPromoActive = (now = Date.now()) => now >= Date.parse(REPORT_PROMO.startsAt);
 /** Prices in effect right now; `regular` is the list price shown struck through during a promotion. */
 export const offerFor = (product: BookingProduct, now = Date.now()) => {
   const p = BOOKING_PRODUCTS[product];
   return product === "report" && reportPromoActive(now)
-    ? { name: p.name, base: REPORT_PROMO.base as number, marketing: REPORT_PROMO.marketing as number, regular: p.base as number, promo: true }
-    : { name: p.name, base: p.base as number, marketing: p.marketing as number, regular: p.base as number, promo: false };
+    ? { name: p.name, base: REPORT_PROMO.base as number, marketing: REPORT_PROMO.marketing as number, regular: p.base as number, was: p.marketing as number, promo: true }
+    : { name: p.name, base: p.base as number, marketing: p.marketing as number, regular: p.base as number, was: p.marketing as number, promo: false };
 };
 /** Base price; the marketing-consent discount applies only when the customer opts in. */
 export const PRICE = PRICE_BASE;

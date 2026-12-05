@@ -2,7 +2,7 @@ import assert from "node:assert/strict";
 import { readFile } from "node:fs/promises";
 import { neon, neonConfig } from "@neondatabase/serverless";
 import { createBooking, validateBooking, updateBooking, listBookings, type BookingInput } from "../lib/booking";
-import { offerFor, priceFor, REPORT_PROMO_END } from "../lib/booking-shared";
+import { offerFor, priceFor, reportPromoEnd } from "../lib/booking-shared";
 import { db } from "../lib/db";
 
 // Isolate every query in a temporary schema, and never send test notifications.
@@ -45,8 +45,13 @@ try {
   };
   assert.equal((await db().prepare("SELECT product FROM bookings WHERE id='legacy'").first<{ product: string }>())?.product, "consultation");
   assert.deepEqual([priceFor(false), priceFor(true)], [200000, 150000]);
-  assert.deepEqual([offerFor("report", REPORT_PROMO_END - 1).base, offerFor("report", REPORT_PROMO_END - 1).marketing, offerFor("report", REPORT_PROMO_END - 1).regular], [10000, 5000, 100000]);
-  assert.deepEqual([offerFor("report", REPORT_PROMO_END).base, offerFor("report", REPORT_PROMO_END).marketing], [100000, 50000]);
+  // Daily "today only" half price: active every day, countdown ends at the next midnight KST.
+  for (const t of [Date.parse("2026-12-05T00:00:00+09:00"), Date.parse("2026-12-05T23:59:59+09:00"), Date.parse("2027-03-01T12:00:00+09:00")]) {
+    assert.deepEqual([offerFor("report", t).base, offerFor("report", t).marketing, offerFor("report", t).was, offerFor("report", t).regular], [50000, 25000, 50000, 100000]);
+  }
+  assert.equal(reportPromoEnd(Date.parse("2026-12-05T10:00:00+09:00")), Date.parse("2026-12-06T00:00:00+09:00"));
+  assert.equal(reportPromoEnd(Date.parse("2026-12-05T23:59:59+09:00")), Date.parse("2026-12-06T00:00:00+09:00"));
+  assert.equal(reportPromoEnd(Date.parse("2026-12-06T00:00:00+09:00")), Date.parse("2026-12-07T00:00:00+09:00"));
   assert.throws(() => validateBooking({ ...input, product: "wrong" }));
   assert.throws(() => validateBooking({ ...input, product: "consultation" }));
   assert.equal(validateBooking({ ...input, slotId: "legacy-slot" }).product, "consultation");
