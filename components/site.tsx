@@ -13,8 +13,8 @@ import { PromoCountdown } from "./promo-countdown";
 import { reportPromoActive } from "@/lib/booking-shared";
 import { BirthFields } from "./birth-fields";
 import { JournalCard } from "./journal-card";
+import { ReportSamples, ReportContents, sampleNote } from "./report-showcase";
 import type { JournalCardData } from "@/lib/journal-card";
-import reportArtwork from "@/public/brand/donssaem/reading-v2.webp";
 import heroArtwork from "@/public/brand/donssaem/mascot-v1.webp";
 
 export function Logo() {
@@ -24,12 +24,12 @@ export function SiteHeader({ locale = "ko" }: { locale?: Locale }) {
   const zh = locale === "zh-TW";
   const pathname = usePathname();
   const otherLocale = zh ? "ko" : "zh-TW";
-  const languageHref = (pathname === localPath(locale, "/book") || pathname === localPath(locale, "/reviews") || pathname === localPath(locale, "/journal") || pathname.startsWith(localPath(locale, "/journal/")))
+  const languageHref = (pathname === localPath(locale, "/book") || pathname === localPath(locale, "/reviews") || pathname === localPath(locale, "/report") || pathname === localPath(locale, "/journal") || pathname.startsWith(localPath(locale, "/journal/")))
     ? localPath(otherLocale, zh ? pathname.slice(6) : pathname)
     : homePath(otherLocale);
   const nav = [
-    [homePath(locale) + "#story", zh ? "從八字認識自己" : "사주로 보는 나"],
-    [homePath(locale) + "#consultation", zh ? "諮詢方式" : "상담 안내"],
+    [localPath(locale, "/report"), zh ? "八字報告" : "사주 리포트"],
+    [homePath(locale) + "#consultation", zh ? "價格與諮詢" : "가격·상담 안내"],
         [localPath(locale, "/reviews"), zh ? "諮詢故事" : "상담 이야기"],
     ...(FREE_READING_ENABLED ? [[localPath(locale, "/read"), zh ? "免費八字" : "무료 사주"]] : []),
     [localPath(locale, "/journal"), zh ? "日常專欄" : "돈쌤의 사주 노트"],
@@ -39,7 +39,7 @@ export function SiteHeader({ locale = "ko" }: { locale?: Locale }) {
     <nav className="site-nav" aria-label={zh ? "主要導覽" : "주 메뉴"}>{nav.map(([href, label]) => <a key={href} href={href} aria-current={pathname === href ? "page" : undefined}>{label}</a>)}</nav>
     <div className="header-tools">
       <a className="language" href={languageHref} aria-label={zh ? "한국어, 切換至韓文" : "繁體中文, 대만 번체 중국어로 변경"}><Globe2 size={16} />{zh ? "한국어" : "繁體中文"}</a>
-      <a className="outline-button" href={localPath(locale, "/book")}>{zh ? "一對一諮詢" : "상담 예약"}<ArrowUpRight size={15} /></a>
+      <a className="primary-button header-cta" href={`${localPath(locale, "/book")}?product=report`}>{zh ? "申請報告" : "리포트 신청"}<ArrowUpRight size={15} /></a>
       <Sheet><SheetTrigger className="mobile-menu" aria-label={zh ? "開啟選單" : "메뉴 열기"}><Menu size={21} /></SheetTrigger>
         <SheetContent><SheetTitle className="px-6 pt-8">{BRAND.english}</SheetTitle><SheetDescription className="px-6">{zh ? BRAND.chinese : BRAND.slogan}</SheetDescription><nav className="mobile-nav">{nav.map(([href,label]) => <SheetClose asChild key={href}><a href={href} aria-current={pathname === href ? "page" : undefined}>{label}</a></SheetClose>)}</nav></SheetContent>
       </Sheet>
@@ -53,8 +53,8 @@ export function SiteFooter({ locale = "ko" }: { locale?: Locale }) {
     ? "免費排盤所用的生日、出生時間與暱稱僅在瀏覽器中處理，不儲存在伺服器。網站僅累計匿名事件次數，不記錄生日、IP 或使用者識別碼。預約諮詢時填寫的姓名、電子郵件、聯絡方式、出生資料與故事，用於預約確認、諮詢與寄送報告，並儲存在伺服器；依預約時的同意，也會以電子郵件與電話寄送 DON SSAEM 的消息與活動通知，可隨時回覆取消；諮詢後可要求刪除。管理後台需密碼登入，內容草稿儲存在伺服器。"
     : "무료 사주에 입력한 생년월일·출생시간·닉네임은 브라우저에서 계산하며 서버에 저장하지 않습니다. 페이지별 익명 이벤트 횟수만 집계하며 생년월일·IP·사용자 식별자를 저장하지 않습니다. 상담 예약·리포트 신청 시 입력한 이름·이메일·연락처·출생 정보·사연은 신청 확인과 상담, 리포트 작성·발송에 사용하며 서버에 저장됩니다. 예약 시 동의에 따라 남긴 이메일과 연락처로 돈쌤의 소식·이벤트 안내를 보내드리며, 답장으로 언제든 수신을 거절할 수 있습니다. 상담 뒤 삭제를 요청하시면 지워드립니다. 관리자 콘텐츠 초안도 서버에 저장됩니다.";
   const terms = zh
-    ? "免費八字排盤採陽曆、節氣換年月、午夜換日，不做真太陽時校正。解讀以文化體驗與自我探索為目的。一對一諮詢由老師透過 KakaoTalk 文字聊天進行，諮詢前請務必加入 KakaoTalk 諮詢頻道。每次最長一小時，談完可能提前結束。費用為 20 萬韓元，同意行銷用途則為 15 萬韓元；進行方式與取消退款規則將於預約確認信中說明，確認後再以銀行轉帳付款。諮詢包含報告；只購買報告原價 10 萬韓元，每日「今日半價」期間為 5 萬韓元，同意匿名行銷用途為 2.5 萬韓元。報告約 10 頁，由老師親自分析與撰寫，約需一天，再以 PDF 寄到電子信箱。單獨報告於確認付款後開始製作。網站不提供自動扣款。"
-    : "무료 사주는 양력·절입 기준 연월주와 자정 기준 일주를 사용하며 진태양시 보정을 적용하지 않습니다. 해석은 문화적 경험과 자기 이해를 위한 참고입니다. 1:1 상담은 카카오톡 채팅으로 상담자가 직접 진행하며, 상담 전 카카오톡 상담 채널을 반드시 추가해야 합니다. 회당 최대 1시간이고 이야기가 정리되면 더 일찍 끝날 수 있습니다. 비용은 20만원, 상담 이야기의 익명 후기·콘텐츠 활용에 동의하면 15만원이며, 진행 방법·취소 및 환불 기준은 예약 확인 메일로 안내받고 확인한 뒤 계좌이체로 결제하는 방식입니다. 상담 후 리포트가 포함됩니다. 상담 없이 리포트만 받는 상품은 정가 10만원이며, 매일 진행하는 '오늘만 반값' 할인 중에는 5만원, 사연과 풀이의 익명 마케팅 활용에 동의하면 2만 5천원입니다. 리포트는 약 10페이지 분량의 PDF로 이메일 발송합니다. 상담자가 직접 분석하고 작성해 약 하루가 걸리며, 리포트 단독 상품은 입금 확인 후 제작을 시작합니다. 사이트 내 자동 결제는 제공하지 않습니다.";
+    ? "免費八字排盤採陽曆、節氣換年月、午夜換日，不做真太陽時校正。解讀以文化體驗與自我探索為目的。一對一諮詢由老師透過 KakaoTalk 文字聊天進行，諮詢前請務必加入 KakaoTalk 諮詢頻道。每次最長一小時，談完可能提前結束。費用為 20 萬韓元，同意行銷用途則為 15 萬韓元；進行方式與取消退款規則將於預約確認信中說明，確認後再以銀行轉帳付款。諮詢包含報告；只購買報告原價 10 萬韓元，每日「今日半價」期間為 5 萬韓元，同意匿名行銷用途為 2.5 萬韓元。單獨報告約 20 頁，由老師親自分析與撰寫，約需一天，再以 PDF 寄到電子信箱。單獨報告於確認付款後開始製作。網站不提供自動扣款。"
+    : "무료 사주는 양력·절입 기준 연월주와 자정 기준 일주를 사용하며 진태양시 보정을 적용하지 않습니다. 해석은 문화적 경험과 자기 이해를 위한 참고입니다. 1:1 상담은 카카오톡 채팅으로 상담자가 직접 진행하며, 상담 전 카카오톡 상담 채널을 반드시 추가해야 합니다. 회당 최대 1시간이고 이야기가 정리되면 더 일찍 끝날 수 있습니다. 비용은 20만원, 상담 이야기의 익명 후기·콘텐츠 활용에 동의하면 15만원이며, 진행 방법·취소 및 환불 기준은 예약 확인 메일로 안내받고 확인한 뒤 계좌이체로 결제하는 방식입니다. 상담 후 리포트가 포함됩니다. 상담 없이 리포트만 받는 상품은 정가 10만원이며, 매일 진행하는 '오늘만 반값' 할인 중에는 5만원, 사연과 풀이의 익명 마케팅 활용에 동의하면 2만 5천원입니다. 리포트 단독 상품은 20쪽 안팎의 PDF로 이메일 발송합니다. 상담자가 직접 분석하고 작성해 약 하루가 걸리며, 리포트 단독 상품은 입금 확인 후 제작을 시작합니다. 사이트 내 자동 결제는 제공하지 않습니다.";
   return <><footer className="site-footer"><div className="shell">
     <div className="footer-top"><a href={homePath(locale)} aria-label={zh ? "돈쌤 DON SSAEM 首頁" : "돈쌤 DON SSAEM 홈"}><Logo /></a>
       <div className="footer-links"><a href={localPath(locale, "/journal")}>{zh ? "日常專欄" : "돈쌤의 사주 노트"}</a><a href={homePath(locale)+"#story"}>{zh ? "從八字認識自己" : "사주로 보는 나"}</a><a href={localPath(locale, "/book")}>{zh ? "預約一對一諮詢" : "상담 예약"}</a><a href={localPath(locale, "/reviews")}>{zh ? "諮詢故事" : "상담 이야기"}</a><button onClick={() => setPolicy("privacy")}>{zh ? "隱私說明" : "개인정보 안내"}</button><button onClick={() => setPolicy("terms")}>{zh ? "使用說明" : "이용 안내"}</button></div>
@@ -85,18 +85,15 @@ export function HomePage({ locale, featuredArticles }: { locale: Locale; feature
   ] : [
     ["날짜와 시간 고르기", "1시간 단위로 열린 시간 중에서 편한 때를 골라요. 상담은 최대 1시간이고, 더 일찍 끝날 수도 있어요."], ["나에 대해 알려주기", "생년월일과 태어난 시간, 성별, 연락처를 남겨요. 사연은 꼭 적어주세요. 상황과 궁금한 점을 자세히 적을수록 더 깊이 읽을 수 있어요."], ["바로 입금하고 확정", "상담 비용 20만원(후기 활용 동의 시 15만원)을 예약 직후 안내한 계좌로 입금해요. 30분 안에 입금이 없으면 자동 취소돼요. 상담자가 확인하고 확정 메일을 보내요. 카카오톡 상담 채널을 반드시 추가하고 예약자 성함을 보내주세요. 약속한 시간에 카카오톡 1:1 채팅으로 최대 1시간 이야기를 나눠요."], ["사주 리포트 받기", "상담 후 직접 분석하고 작성한 약 10페이지 PDF 리포트를 이메일로 보내드려요. 작성에는 약 하루가 걸립니다."],
   ];
-  const reportParts = zh ? [
-    ["日柱", "你的名牌：與生俱來的性格與傾向"], ["格局", "你天生的「武器」與使用方式"], ["大運流向", "每十年的環境變化，以及該留意的事"], ["要小心的事", "關係、健康、金錢上需要注意的訊號"], ["開運方法", "數字、運動、植物、食物：日常的小習慣"], ["方向與顏色", "搬家、旅行、工作可參考的方位與衣著"], ["與你合得來的人", "容易相處的日柱"], ["提醒", "寫給你的最後一段話"],
-  ] : [
-    ["일주", "나의 이름표. 타고난 성격과 성향"], ["격국", "타고난 나의 무기와 쓰는 법"], ["대운 흐름", "10년 단위로 바뀌는 환경과 그때 살필 것"], ["조심할 것", "관계·건강·돈에서 눈여겨볼 신호"], ["개운법", "숫자, 운동, 식물, 음식. 일상의 작은 습관"], ["방향과 색", "이사·여행·일에 참고할 방위와 옷 색"], ["나와 맞는 사람", "편하게 어울리는 일주"], ["유의점", "당신에게 남기는 마지막 한마디"],
-  ];
   return <><SiteHeader locale={locale} /><main id="main-content" tabIndex={-1} className="brand-home">
     <section className="hero-stage"><div className="shell hero">
       <div className="hero-copy">
         <p className="eyebrow">{zh ? "DON SSAEM · 由人親自解讀的八字" : "돈쌤 · 사람이 직접 읽는 사주"}</p>
         <h1>{zh ? <>想更了解自己時，<br /><em>問問自己的八字。</em></> : <>나를 알고 싶을 때,<br /><em>내 사주에 물어봐요.</em></>}</h1>
-        <p className="hero-description">{zh ? <>從天生的性格，到關係、工作與人生的節奏。<br />老師親自讀你的故事，也讀你的八字。</> : <>타고난 성향부터 관계와 일, 앞으로의 흐름까지.<br />당신의 이야기와 사주를 함께 읽어요.</>}</p>
-        <div className="hero-actions"><a className="primary-button" href={localPath(locale, "/book")}>{zh ? "預約一對一諮詢" : "1:1 상담 예약하기"}<ArrowUpRight size={18} /></a><a className="text-link" href="#report">{zh ? "先了解八字報告" : "사주 리포트 알아보기"}<ArrowRight size={16} /></a></div>
+        <p className="hero-description">{zh ? <>結婚時機、適合的人、工作與財運、明年流向。<br />把你的問題寫下來，約 20 頁的報告會寄到信箱。</> : <>결혼 시기, 잘 맞는 사람, 일과 돈, 내년 흐름까지.<br />궁금한 것을 적으면 20쪽 안팎의 리포트로 답해요.</>}</p>
+        {reportPromoActive() && <p className="hero-promo"><span className="promo-badge">{zh ? "今日半價" : "오늘만 반값"}</span>{zh ? "八字報告 2.5 萬韓元（同意匿名行銷時）" : "사주 리포트 2만 5천원 (마케팅 활용 동의 시)"}</p>}
+        <div className="hero-actions"><a className="primary-button" href={`${localPath(locale, "/book")}?product=report`}>{zh ? "申請八字報告" : "사주 리포트 신청하기"}<ArrowUpRight size={18} /></a><a className="outline-button" href={`${localPath(locale, "/book")}?product=consultation`}>{zh ? "預約一對一諮詢" : "1:1 상담 예약하기"}</a></div>
+        <a className="text-link hero-report-link" href={localPath(locale, "/report")}>{zh ? "看看報告範例" : "리포트 예시 보기"}<ArrowRight size={16} /></a>
       </div>
       <figure className="hero-art donssaem-hero">
         <Image src={heroArtwork} alt={zh ? "抱著書、穿青綠韓服的水豚 Don 老師" : "청록색 옷을 입고 책을 든 카피바라 돈쌤"} sizes="(max-width: 767px) 100vw, 550px" loading="eager" fetchPriority="high" />
@@ -104,10 +101,23 @@ export function HomePage({ locale, featuredArticles }: { locale: Locale; feature
       </figure>
     </div></section>
     <div className="shell"><dl className="consultation-facts">
-      <div><UserRound size={22} aria-hidden="true" /><dt>{zh ? "最長 1 小時" : "최대 1시간"}</dt><dd>{zh ? "KakaoTalk 一對一文字諮詢" : "카카오톡으로 나누는 1:1 채팅 상담"}</dd></div>
-      <div><BookOpen size={22} aria-hidden="true" /><dt>{zh ? "約 10 頁 PDF" : "약 10페이지 PDF"}</dt><dd>{zh ? "諮詢包含老師親自撰寫的報告" : "상담 후 직접 작성한 사주 리포트 포함"}</dd></div>
-      <div><Clock3 size={22} aria-hidden="true" /><dt>{zh ? "約 1 天後寄送" : "약 하루 뒤 발송"}</dt><dd>{zh ? "諮詢後完成報告，以電子郵件寄送" : "상담 내용을 정리해 이메일로 전달"}</dd></div>
+      <div><BookOpen size={22} aria-hidden="true" /><dt>{zh ? "約 20 頁 PDF" : "20쪽 안팎 PDF"}</dt><dd>{zh ? "性格、工作、財運、感情、大運、開運法" : "성향·일·돈·연애·대운·개운법까지"}</dd></div>
+      <div><Mail size={22} aria-hidden="true" /><dt>{zh ? "逐題回答" : "질문마다 답해요"}</dt><dd>{zh ? "故事裡的問題，先給結論" : "사연에 적은 질문에 결론부터"}</dd></div>
+      <div><Clock3 size={22} aria-hidden="true" /><dt>{zh ? "約 1 天後寄送" : "약 하루 뒤 이메일"}</dt><dd>{zh ? "不必約時間，隨時可以再讀" : "시간 약속 없이, 언제든 다시 읽기"}</dd></div>
     </dl></div>
+    <section id="report" className="shell report-showcase" aria-labelledby="report-title">
+      <div className="report-showcase-head">
+        <p className="section-kicker">{zh ? "實際寄出的報告" : "실제로 보내드린 리포트"}</p>
+        <h2 id="report-title">{zh ? <>問的事，<br />都在一份報告裡回答。</> : <>궁금한 것마다,<br />리포트 한 권으로 답해요.</>}</h2>
+        <p>{zh ? "讀完你的命盤與故事，先在第一頁逐題給出結論，再用約 20 頁說明性格、工作、財運、感情、十年大運、明年每月流向、健康與開運法。時期以實際日期寫出。" : "명식과 사연을 함께 읽고, 첫 장에서 질문마다 결론부터 답해요. 이어서 성향, 일, 돈, 연애와 결혼, 10년 대운, 내년 달별 흐름, 건강, 개운법을 20쪽 안팎으로 풀어요. 시기는 실제 날짜로 적어요."}</p>
+      </div>
+      <ReportSamples locale={locale} />
+      <p className="report-sample-note">{sampleNote(zh)}</p>
+      <div className="report-showcase-body">
+        <ReportContents locale={locale} />
+        <div className="report-showcase-cta"><a className="primary-button" href={`${localPath(locale, "/book")}?product=report`}>{zh ? "申請八字報告" : "사주 리포트 신청하기"}<ArrowUpRight size={18} /></a><a className="text-link" href={localPath(locale, "/report")}>{zh ? "報告詳細介紹" : "리포트 자세히 보기"}<ArrowRight size={16} /></a></div>
+      </div>
+    </section>
     <section id="story" className="shell story-section" data-reveal aria-labelledby="story-title">
       <div className="story-heading"><p className="section-kicker">{zh ? "給自己一段認識自己的時間" : "나를 알아가는 시간"}</p><h2 id="story-title">{zh ? <>從現在的自己，<br />看向未來的生活。</> : <>지금의 나부터,<br />앞으로의 나까지.</>}</h2>
         <ul className="story-questions"><li>{zh ? "「我是一個什麼樣的人？」" : "“나는 어떤 성향을 가진 사람일까요?”"}</li><li>{zh ? "「什麼樣的關係與工作適合我？」" : "“나에게 잘 맞는 관계와 일은 무엇일까요?”"}</li><li>{zh ? "「接下來的人生會有哪些變化？」" : "“앞으로 어떤 흐름을 맞이하게 될까요?”"}</li></ul>
@@ -127,21 +137,10 @@ export function HomePage({ locale, featuredArticles }: { locale: Locale; feature
       <details className="comparison-details"><summary>{zh ? "可以帶著什麼樣的煩惱來？" : "어떤 고민을 가져가도 괜찮을까요?"}<ChevronDown size={18} aria-hidden="true" /></summary><div className="care-promises">{promises.map(([title, body]) => <article key={title}><h3>{title}</h3><p>{body}</p></article>)}</div></details>
     </div></section>
     <section id="consultation" className="consultation-section" aria-labelledby="consultation-title"><div className="shell">
-      <div className="consultation-heading" data-reveal><h2 id="consultation-title">{zh ? <>透過對話，或文字。<br />選擇適合自己的方式。</> : <>대화로, 또는 글로.<br />나에게 맞는 사주 풀이.</>}</h2><p>{zh ? "想聊聊可以選一對一諮詢，想按自己的步調閱讀可以只購買報告。兩種方式都由老師親自閱讀命盤與故事。" : "직접 이야기 나누고 싶다면 1:1 상담을, 내 속도로 읽고 싶다면 리포트를 골라주세요. 두 상품 모두 상담자가 사연과 명식을 직접 읽고 풀이해요."}</p></div>
+      <div className="consultation-heading" data-reveal><h2 id="consultation-title">{zh ? <>用報告，或對話。<br />選擇適合自己的方式。</> : <>글로, 또는 대화로.<br />나에게 맞는 사주 풀이.</>}</h2><p>{zh ? "按自己的步調慢慢讀，選八字報告；想直接聊聊，選一對一諮詢（也包含報告）。" : "내 속도로 읽고 싶다면 사주 리포트를, 직접 이야기 나누고 싶다면 1:1 상담을 골라주세요. 상담에도 리포트가 포함돼요."}</p></div>
       <div className="consultation-offers" data-reveal>
-        <article className="service-offer service-conversation">
-          <div className="service-title"><UserRound size={25} strokeWidth={1.5} aria-hidden="true" /><h3>{zh ? "一對一八字諮詢" : "1:1 사주 상담"}</h3></div>
-          <p className="service-description">{zh ? "把心裡的問題慢慢說出來，一起看看眼前的選擇。" : "마음에 걸리는 질문을 나누며, 지금의 선택을 함께 살펴요."}</p>
-          <p className="service-price-condition">{zh ? "同意匿名行銷使用時" : "마케팅 활용 동의 시"}</p>
-          <div className="service-price"><strong>{zh ? "15 萬" : "15만원"}</strong><span className="service-saving">{zh ? "省 5 萬韓元" : "5만원 할인"}</span></div>
-          <p className="service-base-price">{zh ? "基本費用 20 萬韓元・最長一小時" : "기본가 20만원 · 최대 1시간"}</p>
-          <p className="service-discount">{zh ? "同意將故事與解讀隱去姓名及個資後，用於行銷心得與內容，即可享有折扣。" : "이름·개인정보를 가린 사연과 풀이를 마케팅 후기·콘텐츠로 활용하는 데 동의하면 적용돼요."}</p>
-          <ul className="service-includes"><li>{zh ? "由老師透過 KakaoTalk 一對一文字諮詢" : "카카오톡 채팅으로 나누는 1:1 상담"}</li><li>{zh ? "針對你的故事與問題解讀" : "내 사연과 질문에 맞춘 사주 풀이"}</li><li>{zh ? "包含約 10 頁的 PDF 報告" : "상담 후 약 10페이지 PDF 리포트 포함"}</li></ul>
-          <KakaoConsultationNotice locale={locale} />
-          <a className="primary-button" href={`${localPath(locale, "/book")}?product=consultation`}>{zh ? "預約一對一諮詢" : "1:1 상담 예약하기"}<ArrowUpRight size={18} /></a>
-        </article>
         <article className="service-offer service-report">
-          <div className="service-title"><Mail size={25} strokeWidth={1.5} aria-hidden="true" /><h3>{zh ? "只購買八字報告" : "사주 리포트만 받기"}</h3></div>
+          <div className="service-title"><Mail size={25} strokeWidth={1.5} aria-hidden="true" /><h3>{zh ? "八字報告" : "사주 리포트"}</h3><span className="service-recommend">{zh ? "推薦" : "추천"}</span></div>
           <p className="service-description">{zh ? "不需要約定時間，在適合自己的時刻慢慢閱讀。" : "시간을 맞추지 않아도 괜찮아요. 편할 때 천천히 읽어보세요."}</p>
           {reportPromoActive() ? <>
             <p className="service-price-condition"><span className="promo-badge">{zh ? "今日半價" : "오늘만 반값"}</span>{zh ? "同意匿名行銷使用時" : "마케팅 활용 동의 시"}</p>
@@ -154,24 +153,30 @@ export function HomePage({ locale, featuredArticles }: { locale: Locale; feature
             <p className="service-base-price">{zh ? "基本費用 10 萬韓元・PDF 電子郵件寄送" : "기본가 10만원 · PDF 이메일 발송"}</p>
           </>}
           <p className="service-discount">{zh ? "同意將故事與解讀隱去姓名及個資後，用於行銷心得與內容，即可享有折扣。" : "이름·개인정보를 가린 사연과 풀이를 마케팅 후기·콘텐츠로 활용하는 데 동의하면 적용돼요."}</p>
-          <ul className="service-includes"><li>{zh ? "不需預約諮詢時間" : "상담 시간 선택 없이 신청"}</li><li>{zh ? "由老師親自分析與撰寫，約需一天" : "사람이 직접 분석·작성, 약 하루 소요"}</li><li>{zh ? "約 10 頁的 PDF 報告寄到你的信箱" : "약 10페이지 PDF 리포트 이메일 수령"}</li></ul>
-          <a className="outline-button" href={`${localPath(locale, "/book")}?product=report`}>{zh ? "只申請八字報告" : "리포트만 신청하기"}<ArrowUpRight size={18} /></a>
+          <ul className="service-includes"><li>{zh ? "不需預約諮詢時間" : "상담 시간 선택 없이 신청"}</li><li>{zh ? "由老師親自分析與撰寫，約需一天" : "사람이 직접 분석·작성, 약 하루 소요"}</li><li>{zh ? "約 20 頁的 PDF 報告寄到你的信箱" : "20쪽 안팎 PDF 리포트 이메일 수령"}</li></ul>
+          <a className="primary-button" href={`${localPath(locale, "/book")}?product=report`}>{zh ? "申請八字報告" : "사주 리포트 신청하기"}<ArrowUpRight size={18} /></a>
+        </article>
+        <article className="service-offer service-conversation">
+          <div className="service-title"><UserRound size={25} strokeWidth={1.5} aria-hidden="true" /><h3>{zh ? "一對一八字諮詢" : "1:1 사주 상담"}</h3></div>
+          <p className="service-description">{zh ? "把心裡的問題慢慢說出來，一起看看眼前的選擇。" : "마음에 걸리는 질문을 나누며, 지금의 선택을 함께 살펴요."}</p>
+          <p className="service-price-condition">{zh ? "同意匿名行銷使用時" : "마케팅 활용 동의 시"}</p>
+          <div className="service-price"><strong>{zh ? "15 萬" : "15만원"}</strong><span className="service-saving">{zh ? "省 5 萬韓元" : "5만원 할인"}</span></div>
+          <p className="service-base-price">{zh ? "基本費用 20 萬韓元・最長一小時" : "기본가 20만원 · 최대 1시간"}</p>
+          <p className="service-discount">{zh ? "同意將故事與解讀隱去姓名及個資後，用於行銷心得與內容，即可享有折扣。" : "이름·개인정보를 가린 사연과 풀이를 마케팅 후기·콘텐츠로 활용하는 데 동의하면 적용돼요."}</p>
+          <ul className="service-includes"><li>{zh ? "由老師透過 KakaoTalk 一對一文字諮詢" : "카카오톡 채팅으로 나누는 1:1 상담"}</li><li>{zh ? "針對你的故事與問題解讀" : "내 사연과 질문에 맞춘 사주 풀이"}</li><li>{zh ? "包含約 10 頁的 PDF 報告" : "상담 후 약 10페이지 PDF 리포트 포함"}</li></ul>
+          <KakaoConsultationNotice locale={locale} />
+          <a className="outline-button" href={`${localPath(locale, "/book")}?product=consultation`}>{zh ? "預約一對一諮詢" : "1:1 상담 예약하기"}<ArrowUpRight size={18} /></a>
         </article>
       </div>
       <p className="service-footnote">{zh ? "單獨報告不含一對一對話。確認付款後由老師親自分析與撰寫，約需一天，再以電子郵件寄送。預約時段以台灣標準時間（UTC+8）顯示，費用以韓元計價，轉帳至 Hana Bank（韓國韓亞銀行）帳戶。" : "리포트 단독 상품에는 1:1 상담이 포함되지 않아요. 입금 확인 후 상담자가 직접 분석하고 작성하며, 약 하루 뒤 이메일로 보내드려요."}</p>
       <p className="site-contact">{zh ? "諮詢、報告或付款遇到問題，請透過 KakaoTalk 聯絡我們。" : "상담·리포트 신청이나 입금에 문제가 있으면 카카오톡으로 문의해 주세요."}<a href={KAKAO_URL} target="_blank" rel="noreferrer">{zh ? "KakaoTalk 客服" : "카카오톡 문의"}</a></p><details className="consultation-process"><summary>{zh ? "一對一諮詢如何進行？" : "1:1 상담은 어떻게 진행되나요?"}<ChevronDown size={18} aria-hidden="true" /></summary><ol className="consultation-timeline">{steps.map(([title, body], i) => <li key={title}><span className="timeline-number" aria-hidden="true">{i + 1}</span><div><h3>{title}</h3><p>{body}</p></div></li>)}</ol></details>
     </div></section>
     <FeaturedReviews locale={locale} />
-    <section id="report" className="shell report-section" data-reveal aria-labelledby="report-title">
-      <div className="report-intro"><h2 id="report-title">{zh ? <>按自己的步調，<br />隨時回頭再讀的八字報告。</> : <>내 속도로,<br />다시 꺼내 읽는 사주 리포트.</>}</h2><p>{zh ? "老師親自分析你的命盤與故事，撰寫成約 10 頁的 PDF 報告。每一份都由真人親自完成，約需一天，再寄到申請時留下的信箱。一對一諮詢包含報告，也可以單獨購買報告。" : "상담자가 당신의 명식과 사연을 직접 분석해 약 10페이지 분량의 PDF 리포트로 작성해요. 한 분 한 분 직접 분석하고 쓰기 때문에 약 하루가 걸립니다. 완성한 리포트는 신청할 때 남긴 이메일로 보내드려요. 1:1 상담에는 리포트가 포함되며, 따로 신청할 수도 있어요."}</p>
-        <ul className="report-parts">{reportParts.map(([t, d]) => <li key={t}><strong>{t}</strong><span>{d}</span></li>)}</ul></div>
-      <div className="report-visual"><Image className="report-artwork" src={reportArtwork} alt={zh ? "紫色星光下，水豚 Don 老師在溫暖燈光中閱讀攤開的書" : "보라색 별빛과 따뜻한 조명 아래 사주 책을 읽는 카피바라 돈쌤"} sizes="(max-width: 767px) 90vw, 560px" placeholder="blur" /></div>
-    </section>
     <div className="shell">{FREE_READING_ENABLED && <section id="free-reading" className="section free-reading-section"><div className="free-reading-intro"><div><p className="tiny-label muted">05 / A SMALL BEGINNING</p><h2>{zh ? "先從認識自己的五行開始。" : "나를 알아가는 작은 시작."}</h2><p>{zh ? "輸入生日，免費看看你的八字與五行。" : "상담 전에, 생년월일로 나의 사주와 오행을 가볍게 살펴보세요."}</p></div>
       <form className="mini-form" onSubmit={event=>{event.preventDefault();try{sessionStorage.setItem("luun-start-birth",birth);}catch{}window.location.assign(localPath(locale,"/read"));}}><label className="form-intro" htmlFor="quick-birth-year">{zh ? "陽曆出生日期" : "양력 생년월일"}<span className="pill">FREE</span></label><div className="mini-form-row"><BirthFields value={birth} onChange={setBirth} zh={zh} idPrefix="quick-birth" /><button className="primary-button" type="submit">{zh ? "免費看我的八字" : "무료로 내 사주 보기"}</button></div><p className="privacy-hint"><LockKeyhole size={13} />{zh ? "不需註冊 · 生日僅在瀏覽器中處理" : "회원가입 없이 · 생년월일은 내 브라우저에서만"}</p></form>
       </div><div className="reading-grid">{cards.map((c,i)=>{const Icon=Icons[i];return <a className="reading-tile" key={c[0]} href={localPath(locale,`/read?focus=${["self","love","work","daily"][i]}`)}><div className="tile-meta"><span>0{i+1} / {c[2]}</span><ArrowUpRight size={15} /></div><div className="tile-icon"><Icon /></div><h3>{c[0]}</h3><p>{c[1]}</p></a>;})}</div></section>}
       <section className="section journal-section" data-reveal><div className="section-heading"><div><h2>{zh ? "Don 老師的八字筆記" : "돈쌤의 사주 노트"}</h2></div><a href={localPath(locale,"/journal")} className="text-link"><BookOpen size={15} />{zh ? "閱讀全部" : "노트 모두 읽기"}</a></div><div className="journal-grid">{featuredArticles.map((article, index)=><JournalCard key={article.slug} article={article} locale={locale} sizes={index === 0 ? "(max-width: 767px) 90vw, 640px" : "(max-width: 767px) 90vw, (max-width: 1100px) 40vw, 260px"} />)}</div></section>
-      <section className="closing-note" data-reveal><BrandMascot size={128} className="closing-mascot" /><p>{zh ? "願下一步，更靠近你想要的自己。" : "다음 선택은, 조금 더 나답게."}</p><a className="text-link" href={localPath(locale, "/book")}>{zh ? "預約一對一諮詢" : "1:1 상담 예약하기"}<ArrowUpRight size={17} /></a></section>
+      <section className="closing-note" data-reveal><BrandMascot size={128} className="closing-mascot" /><p>{zh ? "願下一步，更靠近你想要的自己。" : "다음 선택은, 조금 더 나답게."}</p><a className="text-link" href={`${localPath(locale, "/book")}?product=report`}>{zh ? "申請八字報告" : "사주 리포트 신청하기"}<ArrowUpRight size={17} /></a></section>
     </div>
   </main><script type="application/ld+json" dangerouslySetInnerHTML={{__html:JSON.stringify(websiteSchema).replace(/</g,"\\u003c")}} /><SiteFooter locale={locale} /></>;
 }

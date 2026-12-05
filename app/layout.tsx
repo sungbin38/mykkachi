@@ -18,14 +18,14 @@ export const metadata: Metadata = {
     template: "%s | 돈쌤",
   },
   description:
-    "나를 알고 싶을 때, 내 사주에 물어봐요. 상담자가 내 상황과 사주를 함께 읽는 최대 1시간 카카오톡 1:1 상담. 상담 후 약 10페이지 PDF 리포트를 이메일로 받아보세요. 리포트만 신청할 수도 있어요.",
+    "나를 알고 싶을 때, 내 사주에 물어봐요. 결혼 시기, 잘 맞는 사람, 일과 돈, 내년 흐름까지 사연에 적은 질문마다 답하는 20쪽 안팎의 맞춤 사주 PDF 리포트. 카카오톡 1:1 상담도 신청할 수 있어요.",
   alternates: {
     canonical: "/",
     languages: { "ko-KR": "/", "zh-TW": "/zh-TW", "x-default": "/" },
   },
   openGraph: {
     title: `${BRAND.name} — ${BRAND.slogan}`,
-    description: "나를 알고 싶을 때, 내 사주에 물어봐요. 최대 1시간 카카오톡 1:1 사주 상담과 약 10페이지 PDF 리포트.",
+    description: "나를 알고 싶을 때, 내 사주에 물어봐요. 질문마다 답하는 20쪽 안팎의 맞춤 사주 리포트와 카카오톡 1:1 상담.",
     type: "website",
     locale: "ko_KR",
     siteName: BRAND.name,

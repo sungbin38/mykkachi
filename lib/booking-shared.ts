@@ -14,9 +14,10 @@ export type BookingStatus = (typeof BOOKING_STATUSES)[number];
 export const STATUS_LABEL: Record<BookingStatus, string> = { requested: "입금 대기", confirmed: "입금 확인·확정", done: "상담 완료", cancelled: "취소", expired: "기한 만료" };
 export const PRICE_BASE = 200000;
 export const PRICE_MARKETING = 150000;
+/** Report first: it is the main product and the default choice on the booking page. */
 export const BOOKING_PRODUCTS = {
-  consultation: { name: "1:1 사주 상담", base: PRICE_BASE, marketing: PRICE_MARKETING },
   report: { name: "사주 리포트", base: 100000, marketing: 50000 },
+  consultation: { name: "1:1 사주 상담", base: PRICE_BASE, marketing: PRICE_MARKETING },
 } as const;
 export type BookingProduct = keyof typeof BOOKING_PRODUCTS;
 /** "Today only" half-price special for the report-only product (from 2026-12-05). It renews every day: the countdown always runs to the next midnight KST. */

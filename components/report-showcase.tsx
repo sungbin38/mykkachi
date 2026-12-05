@@ -1,0 +1,52 @@
+import Image, { type StaticImageData } from "next/image";
+import type { Locale } from "@/lib/brand";
+import cover from "@/public/report-sample/cover.webp";
+import answers from "@/public/report-sample/answers.webp";
+import love from "@/public/report-sample/love.webp";
+import monthly from "@/public/report-sample/monthly.webp";
+import luck from "@/public/report-sample/luck.webp";
+
+/**
+ * Sample pages from a report actually sent in Dec 2026. The customer agreed to anonymous marketing use;
+ * name, birth date, birth time and day pillar are masked, and pages showing the eight characters or ages are left out.
+ */
+export const REPORT_SAMPLES: { src: StaticImageData; page: string; title: [string, string]; body: [string, string] }[] = [
+  { src: cover, page: "01", title: ["표지 · 한 줄 요약", "封面・一句話總結"], body: ["첫 장에서 이 사주의 핵심을 한 문장으로 말해요. 물어본 질문들이 무엇이었는지도 함께 적어요.", "第一頁用一句話說出命盤的核心，並列出你提出的問題。"] },
+  { src: answers, page: "02", title: ["먼저 드리는 답", "先給你的答案"], body: ["사연에 적은 질문마다 결론부터 답해요. 결혼 시기, 잘 맞는 사람, 직업, 사업, 돈, 건강, 내년까지 한 쪽에 모았어요.", "針對故事裡的每個問題先給結論：結婚時機、適合的人、職業、創業、財運、健康與明年。"] },
+  { src: love, page: "12", title: ["인연과 결혼의 시기", "緣分與婚姻的時機"], body: ["인연이 들어오는 달과 결혼운이 강한 해를 날짜 범위로 짚어요. 왜 그때인지 명식 근거도 같이 적어요.", "以日期區間指出緣分出現的月份與婚運最強的年份，並說明命盤依據。"] },
+  { src: monthly, page: "17", title: ["내년 달별 흐름", "明年每月流向"], body: ["내년 열두 달을 절기 날짜로 나눠, 인연·일·돈이 가장 강한 달을 표시해요.", "把明年十二個月按節氣日期分開，標出緣分、工作、財運最強的月份。"] },
+  { src: luck, page: "20", title: ["개운법 · 동네와 색", "開運法・居住環境與顏色"], body: ["나에게 맞는 동네, 바탕색과 포인트색, 덜 맞는 색까지 색 견본과 함께 추천해요.", "附上色票，推薦適合的居住環境、主色與點綴色，以及較不適合的顏色。"] },
+];
+
+/** What every report covers, in the order the pages appear. */
+export const REPORT_CONTENTS: [string, string, string, string][] = [
+  ["먼저 드리는 답", "사연에 적은 질문마다 결론부터 한 쪽에", "先給你的答案", "故事裡的每個問題，先在一頁給結論"],
+  ["타고난 성향", "여덟 글자로 본 성격, 강점, 겉과 속", "天生的性格", "從八個字看性格、強項與內外差異"],
+  ["일과 직업", "잘 맞는 일과 일하는 방식, 일의 전성기", "工作與職業", "適合的工作與做事方式、事業高峰"],
+  ["돈", "돈이 들어오는 방식과 돈의 전성기", "財運", "賺錢的方式與財運高峰"],
+  ["연애·결혼·궁합", "인연이 오는 때, 잘 맞는 사람의 일간", "感情・婚姻・合盤", "緣分到來的時機與合得來的日主"],
+  ["대운 10년 흐름", "좋은 10년과 조심할 10년, 일·돈의 전성기", "十年大運", "好的十年與要小心的十年、事業與財運高峰"],
+  ["내년 달별 흐름", "열두 달 중 인연·일·돈이 강한 달", "明年每月流向", "十二個月裡緣分、工作、財運最強的月份"],
+  ["건강", "오행으로 본 체질과 기력이 오르내리는 시기", "健康", "從五行看體質與精力起伏的時期"],
+  ["개운법", "맞는 색·방향·공간·숫자·음식·사람", "開運法", "適合的顏色、環境、數字、植物與人"],
+];
+
+export function ReportSamples({ locale = "ko", limit }: { locale?: Locale; limit?: number }) {
+  const zh = locale === "zh-TW";
+  const items = limit ? REPORT_SAMPLES.slice(0, limit) : REPORT_SAMPLES;
+  return <div className="report-samples">
+    {items.map((s, i) => <figure key={s.page} className="report-sample">
+      <div className="report-sample-frame"><Image src={s.src} alt={zh ? `八字報告範例第 ${s.page} 頁：${s.title[1]}（姓名與出生資料已遮蔽）` : `사주 리포트 예시 ${s.page}쪽: ${s.title[0]} (이름과 출생 정보는 가림)`} sizes="(max-width: 767px) 78vw, 300px" placeholder="blur" loading={i < 2 ? "eager" : "lazy"} /></div>
+      <figcaption><span>{s.page}{zh ? " 頁" : "쪽"}</span><strong>{zh ? s.title[1] : s.title[0]}</strong><p>{zh ? s.body[1] : s.body[0]}</p></figcaption>
+    </figure>)}
+  </div>;
+}
+
+export function ReportContents({ locale = "ko" }: { locale?: Locale }) {
+  const zh = locale === "zh-TW";
+  return <ol className="report-contents">{REPORT_CONTENTS.map(([k, kd, z, zd]) => <li key={k}><strong>{zh ? z : k}</strong><span>{zh ? zd : kd}</span></li>)}</ol>;
+}
+
+export const sampleNote = (zh: boolean) => zh
+  ? "範例取自 2026 年 12 月實際寄出、並同意匿名用於行銷的報告。姓名與出生資料已遮蔽。範例為韓文版，中文客戶會收到繁體中文報告。"
+  : "2026년 12월 실제로 보내드린 리포트 중 익명 마케팅 활용에 동의하신 분의 리포트예요. 이름과 출생 정보는 가렸어요.";
