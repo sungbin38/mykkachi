@@ -28,3 +28,5 @@ export const websiteSchema = {
 
 // Free self-reading entry points (section 05, nav, hero link). Off for now; the /read page itself stays reachable by URL.
 export const FREE_READING_ENABLED = false;
+/** 2026-12-05 운영자 지시: 대만(번체) 사이트는 일단 숨긴다. /zh-TW 는 next.config 에서 한국어 페이지로 돌려보낸다. */
+export const ZH_ENABLED = false;

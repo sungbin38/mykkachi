@@ -771,3 +771,14 @@ body:has([data-slot="dialog-overlay"]) .booking-sticky-cta { display: none; }
 .report-viewer-page .report-sample-lock { font-size: 14px; padding: 9px 16px; }
 @media (max-width: 1100px) { .report-sample-lock { font-size: 11px; padding: 5px 10px; } }
 .report-viewer-cta { width: 100%; justify-content: center; }
+
+/* Don ssaem's own story (2026-12-05) */
+.donssaem-story { display: grid; grid-template-columns: auto 1fr; gap: 40px; align-items: start; padding-block: 64px; border-top: 1px solid var(--border); }
+.donssaem-story h2 { font-family: var(--font-gowun), var(--font-noto-tc), serif; font-weight: 400; font-size: 32px; line-height: 1.4; margin: 10px 0 20px; word-break: keep-all; }
+.donssaem-story p:not(.section-kicker) { max-width: 640px; color: var(--muted-foreground); font-size: 16px; line-height: 1.95; margin-top: 12px; word-break: keep-all; }
+.donssaem-story .donssaem-story-sign { color: var(--foreground); font-weight: 600; margin-top: 20px; }
+.donssaem-story-mascot { border-radius: 50%; overflow: hidden; }
+@media (max-width: 767px) {
+  .donssaem-story { grid-template-columns: 1fr; gap: 20px; padding-block: 48px; }
+  .donssaem-story h2 { font-size: 26px; }
+}

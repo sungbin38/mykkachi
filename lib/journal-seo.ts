@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { ORIGIN, homePath, localPath, type Locale } from "./brand";
+import { ORIGIN, ZH_ENABLED, homePath, localPath, type Locale } from "./brand";
 import type { Article } from "./knowledge";
 import type { JournalCardData } from "./journal-card";
 import { journalArtwork } from "./journal-art";
@@ -7,7 +7,7 @@ import { journalArtwork } from "./journal-art";
 export const jsonLd = (data: unknown) => JSON.stringify(data).replace(/</g, "\\u003c");
 export const articleUrl = (slug: string, locale: Locale) => ORIGIN + localPath(locale, `/journal/${slug}`);
 export function languageAlternates(path: string) {
-  return { "ko-KR": path, "zh-TW": `/zh-TW${path}`, "x-default": path };
+  return ZH_ENABLED ? { "ko-KR": path, "zh-TW": `/zh-TW${path}`, "x-default": path } : { "ko-KR": path, "x-default": path };
 }
 export function journalMetadata(locale: Locale): Metadata {
   const zh = locale === "zh-TW";

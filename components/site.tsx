@@ -6,7 +6,7 @@ import { useState } from "react";
 import { ArrowUpRight, Leaf, Heart, Compass, Moon, Globe2, LockKeyhole, BookOpen, Menu, ArrowRight, ChevronDown, UserRound, Clock3, Mail } from "lucide-react";
 import { Dialog, DialogContent, DialogTitle, DialogDescription } from "@/components/ui/dialog";
 import { Sheet, SheetContent, SheetTitle, SheetTrigger, SheetClose, SheetDescription } from "@/components/ui/sheet";
-import { BRAND, FREE_READING_ENABLED, KAKAO_URL, homePath, localPath, websiteSchema, type Locale } from "@/lib/brand";
+import { BRAND, FREE_READING_ENABLED, ZH_ENABLED, KAKAO_URL, homePath, localPath, websiteSchema, type Locale } from "@/lib/brand";
 import { BrandMascot } from "./brand-mascot";
 import { FeaturedReviews } from "./reviews";
 import { PromoCountdown } from "./promo-countdown";
@@ -39,7 +39,7 @@ export function SiteHeader({ locale = "ko" }: { locale?: Locale }) {
     <a href={homePath(locale)} aria-label={zh ? "돈쌤 DON SSAEM 首頁" : "돈쌤 DON SSAEM 홈"}><Logo /></a>
     <nav className="site-nav" aria-label={zh ? "主要導覽" : "주 메뉴"}>{nav.map(([href, label]) => <a key={href} href={href} aria-current={pathname === href ? "page" : undefined}>{label}</a>)}</nav>
     <div className="header-tools">
-      <a className="language" href={languageHref} aria-label={zh ? "한국어, 切換至韓文" : "繁體中文, 대만 번체 중국어로 변경"}><Globe2 size={16} />{zh ? "한국어" : "繁體中文"}</a>
+      {ZH_ENABLED && <a className="language" href={languageHref} aria-label={zh ? "한국어, 切換至韓文" : "繁體中文, 대만 번체 중국어로 변경"}><Globe2 size={16} />{zh ? "한국어" : "繁體中文"}</a>}
       <a className="primary-button header-cta" href={`${localPath(locale, "/book")}?product=report`}>{zh ? "申請報告" : "리포트 신청"}<ArrowUpRight size={15} /></a>
       <Sheet><SheetTrigger className="mobile-menu" aria-label={zh ? "開啟選單" : "메뉴 열기"}><Menu size={21} /></SheetTrigger>
         <SheetContent><SheetTitle className="px-6 pt-8">{BRAND.english}</SheetTitle><SheetDescription className="px-6">{zh ? BRAND.chinese : BRAND.slogan}</SheetDescription><nav className="mobile-nav">{nav.map(([href,label]) => <SheetClose asChild key={href}><a href={href} aria-current={pathname === href ? "page" : undefined}>{label}</a></SheetClose>)}</nav></SheetContent>
@@ -117,6 +117,23 @@ export function HomePage({ locale, featuredArticles }: { locale: Locale; feature
       <div className="report-showcase-body">
         <ReportContents locale={locale} />
         <div className="report-showcase-cta"><a className="primary-button" href={`${localPath(locale, "/book")}?product=report`}>{zh ? "申請八字報告" : "사주 리포트 신청하기"}<ArrowUpRight size={18} /></a><a className="text-link" href={localPath(locale, "/report")}>{zh ? "報告詳細介紹" : "리포트 자세히 보기"}<ArrowRight size={16} /></a></div>
+      </div>
+    </section>
+    <section id="about" className="shell donssaem-story" aria-labelledby="about-title">
+      <BrandMascot size={112} className="donssaem-story-mascot" />
+      <div>
+        <p className="section-kicker">{zh ? "DON 老師的故事" : "돈쌤 이야기"}</p>
+        <h2 id="about-title">{zh ? <>我也有過，<br />撐不下去的時候。</> : <>저도 버티기 힘든 때가<br />있었어요.</>}</h2>
+        {zh ? <>
+          <p>有一段時間，什麼都卡住了。那時我抓住的是八字。知道這段時間什麼時候會結束之後，看得見出口的隧道，就走得下去了。</p>
+          <p>做八字諮詢今年進入第 10 年。一開始我替財閥家族看八字，也因此累積了財富。但越做越發現，一般人在職場和生活裡承受的重量更大：撐著不想去的公司、看不到盡頭的關係、每個月的錢。</p>
+          <p>看到有人知道「什麼時候會好轉」之後重新站起來，讓我覺得這份工作值得。所以現在，我為一般人看八字。</p>
+        </> : <>
+          <p>모든 게 막혀 있던 때가 있었어요. 그때 붙잡은 게 사주였어요. 이 시기가 언제 끝나는지 알고 나니까, 끝이 보이는 터널은 걸을 만하더라고요.</p>
+          <p>사주 상담을 한 지 올해로 10년째예요. 처음엔 재벌가 분들의 사주를 봐 드렸고, 그 일로 저도 부를 쌓았어요. 그런데 일을 할수록 마음에 남는 건 평범한 사람들의 이야기였어요. 꾸역꾸역 다니는 회사, 끝이 안 보이는 관계, 매달 빠듯한 돈. 그 무게가 훨씬 크다는 걸 알게 됐어요.</p>
+          <p>언제 풀리는지 알고 나서 다시 힘을 내는 분들을 보면서 이 일이 보람 있다고 느꼈어요. 그래서 지금은 그런 분들의 사주를 봐요.</p>
+        </>}
+        <p className="donssaem-story-sign">{zh ? "— DON 老師" : "— 돈쌤"}</p>
       </div>
     </section>
     <section id="story" className="shell story-section" data-reveal aria-labelledby="story-title">
