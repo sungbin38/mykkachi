@@ -21,7 +21,7 @@ export const metadata: Metadata = {
     "나를 알고 싶을 때, 내 사주에 물어봐요. 결혼 시기, 잘 맞는 사람, 일과 돈, 내년 흐름까지 사연에 적은 질문마다 답하는 20쪽 안팎의 맞춤 사주 PDF 리포트. 카카오톡 1:1 상담도 신청할 수 있어요.",
   alternates: {
     canonical: "/",
-    languages: { "ko-KR": "/", "x-default": "/" },
+    languages: { "ko-KR": "/", "zh-TW": "/zh-TW", "x-default": "/" },
   },
   openGraph: {
     title: `${BRAND.name} — ${BRAND.slogan}`,
