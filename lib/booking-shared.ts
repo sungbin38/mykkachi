@@ -20,8 +20,11 @@ export const BOOKING_PRODUCTS = {
   consultation: { name: "1:1 사주 상담", base: PRICE_BASE, marketing: PRICE_MARKETING },
 } as const;
 export type BookingProduct = keyof typeof BOOKING_PRODUCTS;
-/** "Today only" half-price special for the report-only product (from 2026-12-05). It renews every day: the countdown always runs to the next midnight KST. */
-export const REPORT_PROMO = { label: "오늘만 반값", startsAt: "2026-12-05T00:00:00+09:00", base: 50000, marketing: 25000 } as const;
+/** "Today only" special for the report-only product. It renews every day: the countdown always runs to the next midnight KST.
+ * 2026-12-05 half price (50,000 / 25,000); from 2026-12-07 9,900 with marketing consent, 19,800 without (owner's decision). */
+export const REPORT_PROMO = { label: "오늘만 특가", labelZh: "今日特價", startsAt: "2026-12-05T00:00:00+09:00", base: 19800, marketing: 9900 } as const;
+/** Discount shown next to the struck-through price (was → marketing price), in percent. */
+export const promoSavingPct = () => Math.round((1 - REPORT_PROMO.marketing / BOOKING_PRODUCTS.report.marketing) * 100);
 const KST_MS = 9 * 3600e3;
 /** Next midnight in Korea (end of "today" for the daily special). */
 export const reportPromoEnd = (now = Date.now()) => Math.floor((now + KST_MS) / 86400e3 + 1) * 86400e3 - KST_MS;

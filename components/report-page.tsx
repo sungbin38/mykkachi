@@ -3,7 +3,7 @@ import { SiteHeader, SiteFooter } from "./site";
 import { PromoCountdown } from "./promo-countdown";
 import { ReportSamples, ReportContents } from "./report-showcase";
 import { sampleNote } from "@/lib/report-sample-note";
-import { offerFor } from "@/lib/booking-shared";
+import { offerFor, REPORT_PROMO, promoSavingPct } from "@/lib/booking-shared";
 import { bookingMoney } from "@/lib/booking-locale";
 import { localPath, type Locale } from "@/lib/brand";
 
@@ -48,8 +48,8 @@ export function ReportPage({ locale = "ko" }: { locale?: Locale }) {
         </dl>
       </div>
       <div className="report-price-card">
-        <p className="service-price-condition">{offer.promo && <span className="promo-badge">{zh ? "今日半價" : "오늘만 반값"}</span>}{zh ? "同意匿名行銷使用時" : "마케팅 활용 동의 시"}</p>
-        <div className="service-price">{offer.promo && <s className="service-regular-price">{won(offer.was)}</s>}<strong>{won(offer.marketing)}</strong>{offer.promo && <span className="service-saving">{zh ? "半價" : "50% 할인"}</span>}</div>
+        <p className="service-price-condition">{offer.promo && <span className="promo-badge">{zh ? REPORT_PROMO.labelZh : REPORT_PROMO.label}</span>}{zh ? "同意匿名行銷使用時" : "마케팅 활용 동의 시"}</p>
+        <div className="service-price">{offer.promo && <s className="service-regular-price">{won(offer.was)}</s>}<strong>{won(offer.marketing)}</strong>{offer.promo && <span className="service-saving">{zh ? `${promoSavingPct()}% OFF` : `${promoSavingPct()}% 할인`}</span>}</div>
         <p className="service-base-price">{zh ? `未同意時 ${won(offer.base)}・原價 ${won(offer.regular)}` : `미동의 시 ${won(offer.base)} · 정가 ${won(offer.regular)}`}</p>
         {offer.promo && <PromoCountdown locale={locale} />}
         <a className="primary-button" href={book}>{zh ? "申請八字報告" : "사주 리포트 신청하기"}<ArrowUpRight size={18} /></a>

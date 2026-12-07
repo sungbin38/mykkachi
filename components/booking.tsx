@@ -4,7 +4,7 @@ import { ArrowLeft, ArrowRight, ChevronLeft, ChevronRight, Banknote, CalendarDay
 import { KakaoConsultationNotice } from "./kakao-consultation-notice";
 import { SiteHeader, SiteFooter } from "@/components/site";
 import { BirthFields, BirthTimeField } from "@/components/birth-fields";
-import { BANK, DURATION_TEXT, CONTACT_CONSENT_TEXT, MARKETING_CONSENT_TEXT, STORY_EXAMPLES, BOOKING_PRODUCTS, type BookingProduct, bankAccountDigits, bankAccountDisplay, bankConfigured, priceFor, offerFor } from "@/lib/booking-shared";
+import { BANK, DURATION_TEXT, CONTACT_CONSENT_TEXT, MARKETING_CONSENT_TEXT, STORY_EXAMPLES, BOOKING_PRODUCTS, REPORT_PROMO, promoSavingPct, type BookingProduct, bankAccountDigits, bankAccountDisplay, bankConfigured, priceFor, offerFor } from "@/lib/booking-shared";
 import { FREE_READING_ENABLED, homePath, localPath, KAKAO_URL, type Locale } from "@/lib/brand";
 import { ids, track } from "@/lib/track-client";
 import { PromoCountdown } from "./promo-countdown";
@@ -151,7 +151,7 @@ export function BookingPage({ initialProduct = "report", locale = "ko" }: { init
       {(Object.keys(BOOKING_PRODUCTS) as BookingProduct[]).map(key => <button key={key} type="button" aria-pressed={product === key} onClick={() => { setProduct(key); setError(""); }}>
         <strong>{zh ? (key === "report" ? "八字報告" : "一對一八字諮詢") : BOOKING_PRODUCTS[key].name}</strong>
         <span>{key === "report" ? t("상담 없이 글로 받아요. 20쪽 안팎 PDF가 약 하루 뒤 이메일로 와요.") : t("최대 1시간 카카오톡 1:1 채팅 · 약 10페이지 PDF, 상담 후 약 하루 뒤 발송")}</span>
-        <span className="booking-product-condition">{offerFor(key).promo && <span className="promo-badge">{zh ? "今日半價" : "오늘만 반값"}</span>}{t("마케팅 활용 동의 시")}</span>
+        <span className="booking-product-condition">{offerFor(key).promo && <span className="promo-badge">{zh ? REPORT_PROMO.labelZh : REPORT_PROMO.label}</span>}{t("마케팅 활용 동의 시")}</span>
         <span className="booking-product-price">{offerFor(key).promo && <s className="service-regular-price">{formatWon(offerFor(key).was)}</s>}<b>{formatWon(offerFor(key).marketing)}</b><span className="service-saving">{offerFor(key).promo ? `${Math.round((1 - offerFor(key).marketing / offerFor(key).was) * 100)}% ` : formatWon(offerFor(key).base - offerFor(key).marketing)}{t("할인")}</span></span>
         <small>{offerFor(key).promo ? t("미동의 시") : t("미동의 시 기본가")}{" "}{formatWon(offerFor(key).base)}{offerFor(key).promo ? (zh ? `・原價 ${formatWon(offerFor(key).regular)}` : ` · 정가 ${formatWon(offerFor(key).regular)}`) : ""}</small>
         {offerFor(key).promo && <PromoCountdown locale={locale} />}
@@ -171,7 +171,7 @@ export function BookingPage({ initialProduct = "report", locale = "ko" }: { init
       </ul>
       <details className="booking-pitch-contents"><summary>{zh ? "查看報告目錄" : "리포트 목차 보기"}<ChevronRight size={16} aria-hidden="true" /></summary><ReportContents locale={locale} /></details>
       <div className="booking-pitch-cta">
-        <div><p className="booking-pitch-price">{offer.promo && <s>{formatWon(offer.was)}</s>}<strong>{formatWon(offer.marketing)}</strong>{offer.promo && <span className="service-saving">{zh ? "今日半價" : "오늘만 반값"}</span>}</p>
+        <div><p className="booking-pitch-price">{offer.promo && <s>{formatWon(offer.was)}</s>}<strong>{formatWon(offer.marketing)}</strong>{offer.promo && <span className="service-saving">{zh ? `${promoSavingPct()}% OFF` : `${promoSavingPct()}% 할인`}</span>}</p>
           <small>{zh ? `同意匿名行銷使用時・原價 ${formatWon(offer.regular)}` : `마케팅 활용 동의 시 · 정가 ${formatWon(offer.regular)}`}</small></div>
         <a className="primary-button" href="#booking-form">{zh ? "現在申請" : "지금 신청하기"}<ArrowDown size={17} /></a>
       </div>

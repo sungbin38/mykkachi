@@ -21,7 +21,7 @@ export function PromoCountdown({ locale = "ko", className = "" }: { locale?: Loc
   const clock = `${pad(Math.floor((s % 86400) / 3600))}:${pad(Math.floor((s % 3600) / 60))}:${pad(s % 60)}`;
   return <span className={`promo-countdown ${className}`.trim()} role="timer" aria-live="off">
     <Clock3 size={15} aria-hidden="true" />
-    <span>{zh ? "今日半價結束倒數" : "오늘만 반값 마감까지"}</span>
+    <span>{zh ? "今日特價結束倒數" : "오늘만 특가 마감까지"}</span>
     {left === null
       ? <strong>{zh ? "今天 23:59（韓國時間）" : "오늘 밤 23:59까지"}</strong>
       : <strong><span className="promo-dday">{zh ? "今天" : "TODAY"}</span>{clock}</strong>}
