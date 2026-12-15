@@ -194,7 +194,7 @@ export function BookingPage({ initialProduct = "report", locale = "ko" }: { init
           <label className="field"><span className="field-label">{t("이름 *")}</span><input className="input-control" required maxLength={40} value={form.name} onChange={(e) => set("name", e.target.value)} placeholder={t("어떻게 불러드릴까요?")} /></label>
           <label className="field"><span className="field-label">{t("이메일 *")}{" "}<small>{t("리포트를 받을 주소")}</small></span><input className="input-control" type="email" required maxLength={120} value={form.email} onChange={(e) => set("email", e.target.value)} placeholder="name@example.com" /></label>
         </div>
-        <label className="field"><span className="field-label">{t("연락처 *")}{" "}<small>{t("예약 확인 연락용")}</small></span><input className="input-control" type="tel" required maxLength={30} value={form.phone} onChange={(e) => set("phone", e.target.value)} placeholder={zh ? "+886 912 345 678" : "010-0000-0000"} /></label>
+        <label className="field"><span className="field-label">{t("연락처 *")}{" "}<small>{t("예약 확인 연락용")}</small></span><input className="input-control" type="tel" required maxLength={40} value={form.phone} onChange={(e) => set("phone", e.target.value)} placeholder={zh ? "+886 912 345 678" : "010-0000-0000"} /></label>
         <div className="field"><span className="field-label">{t("생년월일 *")}</span>
           <div className="birth-row">
             <div className="booking-toggle" role="radiogroup" aria-label={t("양력 음력")}>{(["solar", "lunar"] as const).map((c) => <button type="button" key={c} role="radio" aria-checked={form.calendar === c} className={form.calendar === c ? "on" : ""} onClick={() => set("calendar", c)}>{c === "solar" ? t("양력") : t("음력")}</button>)}</div>

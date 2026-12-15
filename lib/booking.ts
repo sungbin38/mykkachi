@@ -87,8 +87,10 @@ export function validateBooking(p: Record<string, unknown>): BookingInput {
   const birthUnknown = p.birthUnknown === true;
   const birthTime = birthUnknown ? null : str(p.birthTime, 5);
   if (!birthUnknown && !(birthTime && /^([01]\d|2[0-3]):[0-5]\d$/.test(birthTime))) throw new HttpError(400, "태어난 시간을 고르거나 '모름'을 선택해 주세요.");
-  const phone = str(p.phone, 30) || undefined;
-  if (!phone || !/^[\d\s()+-]{7,30}$/.test(phone)) throw new HttpError(400, "연락처를 확인해 주세요.");
+  // Overseas numbers come in many shapes (+1.213.555.0100, ＋81, non-ASCII hyphens, "ext 2"): normalize, then require 7–20 digits.
+  const phone = (str(p.phone, 40) || "").normalize("NFKC").replace(/[\u2010-\u2015\u2212]/g, "-").replace(/\s+/g, " ").trim() || undefined;
+  const digits = phone?.replace(/\D/g, "").length ?? 0;
+  if (!phone || !/^[\d\s()+\-./]+(\s*(ext|x|내선)\.?\s*\d{1,6})?$/i.test(phone) || digits < 7 || digits > 20) throw new HttpError(400, "연락처를 확인해 주세요. 해외 번호는 +국가번호와 함께 적어 주세요.");
   const story = str(p.story, 2000) || undefined;
   if (!story || story.length < 10) throw new HttpError(400, "사연을 조금 더 적어 주세요.");
   const depositName = str(p.depositName, 40) || undefined;
